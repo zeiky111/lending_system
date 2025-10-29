@@ -1,0 +1,179 @@
+body.sb-nav-fixed #layoutSidenav {
+    display: flex;
+}
+
+/* Ensure top navbar stays fixed and content is pushed down */
+.sb-topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030; /* above other elements */
+}
+
+body.sb-nav-fixed {
+    margin: 0;
+}
+
+#layoutSidenav_nav {
+    width: 250px;
+    flex-shrink: 0;
+    height: calc(100vh - 56px);
+    position: fixed;
+    top: 56px;
+    left: 0;
+    overflow-y: auto;
+    background-color: #212529;
+}
+
+#layoutSidenav_content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 1rem;
+}
+
+main {
+    margin-top: 56px;
+}
+
+.sb-sidenav {
+    height: 100%;
+}
+
+.sb-sidenav .nav-link {
+    color: #adb5bd;
+}
+
+.sb-sidenav .nav-link:hover {
+    color: #fff;
+    background-color: #343a40;
+}
+
+/* Homepage hero styles */
+.hero-split {
+    display:flex;
+    align-items:stretch;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.hero-left {
+    background:#ffffff;
+    padding:2rem;
+    flex:1 1 0%;
+    color:#212529;
+}
+.hero-left h2 { margin-top:0; }
+.hero-right {
+    background:#0d6efd; /* bootstrap primary */
+    width:360px;
+    flex:0 0 360px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+}
+.hero-right-inner { position:relative; z-index:2; }
+.hero-right::before{
+    /* white curved cut into the blue panel to create a p-curve divider */
+    content:"";
+    position:absolute;
+    left:-60px;
+    top:50%;
+    transform:translateY(-50%);
+    width:120px;
+    height:220px;
+    background:#fff;
+    border-radius:50%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.auth-btn { display:block; width:100%; margin-bottom:0.75rem; }
+.text-white-75 { color: rgba(255,255,255,0.85); }
+.text-white-50 { color: rgba(255,255,255,0.6); }
+.hero-left ol { padding-left:1.2rem; }
+.hero-left ul, .hero-left ol { margin-bottom:0; }
+
+@media (max-width: 767px) {
+    .hero-split { flex-direction:column; }
+    .hero-right { width:100%; flex:0 0 auto; }
+    .hero-right::before { display:none; }
+}
+
+/* Login and Signup styles */
+.login-container, .signup-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-container h2, .signup-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-container label, .signup-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.login-container input, .signup-container input, .login-container select, .signup-container select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.login-container button, .signup-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-container button:hover, .signup-container button:hover {
+    background-color: #0056b3;
+}
+
+.login-container p, .signup-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.login-container a, .signup-container a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.login-container a:hover, .signup-container a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.sb-sidenav .nav-link.active {
+    background-color: #495057;
+    border-left: 3px solid #007bff;
+    color: #ffffff;
+}
