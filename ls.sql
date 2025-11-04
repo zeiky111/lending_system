@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 29, 2025 at 06:31 AM
+-- Generation Time: Nov 04, 2025 at 01:38 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.0.28
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `lending_system`
+-- Database: `ls`
 --
 
 -- --------------------------------------------------------
@@ -44,7 +44,9 @@ CREATE TABLE `borrow_request` (
 
 INSERT INTO `borrow_request` (`request_id`, `user_id`, `equipment_id`, `quantity`, `date_requested`, `borrow_date`, `return_date`, `status`) VALUES
 (1, 1, 1, 1, '2025-10-23 17:41:00', '0000-00-00 00:00:00', '0000-00-00 00:00:00', ''),
-(2, 2, 4, 2, '2025-10-29 11:13:44', '2025-10-29 11:27:33', '2025-10-29 11:56:47', 'returned');
+(2, 2, 4, 2, '2025-10-29 11:13:44', '2025-10-29 11:27:33', '2025-10-29 11:56:47', 'returned'),
+(3, 5, 1, 1, '2025-10-29 18:12:31', '2025-10-29 18:22:00', '2025-11-05 00:00:00', 'approved'),
+(4, 5, 4, 1, '2025-10-29 19:16:25', '2025-10-29 00:00:00', '2025-11-05 00:00:00', 'pending');
 
 -- --------------------------------------------------------
 
@@ -66,7 +68,7 @@ CREATE TABLE `equipment` (
 --
 
 INSERT INTO `equipment` (`equipment_id`, `name`, `condition`, `quantity`, `status`, `image`) VALUES
-(1, 'Microscope', 'good', 3, 'available', 'Microscope.jpg'),
+(1, 'Microscope', 'good', 2, 'available', 'Microscope.jpg'),
 (3, 'Multimeter', 'good', 5, 'available', 'multimeter.webp'),
 (4, 'Arduino Kit', 'good', 2, '', 'arduino kit.jpg'),
 (5, 'Beaker Set', 'good', 10, 'available', 'Beaker Set.jpg'),
@@ -97,7 +99,8 @@ INSERT INTO `users` (`user_id`, `name`, `email`, `password`, `role`) VALUES
 (1, 'Zei', 'zei@gmail.com', '$2y$10$iCjsM0o4kThh5WuOCksj5uPHfMemWOSpmZs7Yl7tGv6tONLwAl9ie', 'admin'),
 (2, 'skye', 'skye@gmail.com', '$2y$10$z8aot0v2aZiJL1juaytGqe0G9QBsDiI.YdbxNY0GrXDJ.EPT58.02', 'user'),
 (3, 'Niezl', 'niezl@gmail.com', '$2y$10$9iGFk5HV4nyma40Y/2U6wu.1emAQvelkW.sxFhHgwwGjUkcNe67TG', 'admin'),
-(4, 'jei', 'jei@gmail.com', '$2y$10$VHUNFTy1H9KH/o51tRbHPuejw60ZgLm.40OpZa/Rwv0JM7Nho081i', 'user');
+(4, 'jei', 'jei@gmail.com', '$2y$10$VHUNFTy1H9KH/o51tRbHPuejw60ZgLm.40OpZa/Rwv0JM7Nho081i', 'user'),
+(5, '123 123 123', '123@gmail.com', '$2y$10$pgr71LbvnTDCvRcjTuVMXe4RRCKqCiZbDr1zxY1kvaxiUdPK02lk.', 'user');
 
 --
 -- Indexes for dumped tables
@@ -131,19 +134,19 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `borrow_request`
 --
 ALTER TABLE `borrow_request`
-  MODIFY `request_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `request_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `equipment`
 --
 ALTER TABLE `equipment`
-  MODIFY `equipment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `equipment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables

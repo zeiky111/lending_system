@@ -1,6 +1,6 @@
 <?php
 $host = "localhost";
-$dbname = "lending_system";
+$dbname = "ls";
 $username = "root";
 $password = "";
 
